@@ -1,6 +1,8 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from 'node:fs';
 
-const line = "By winter 2027 rent at $2,900 will squeeze 3 families into our 2-bed flat, and a kid will say, 'My bedroom is the hallway now.'";
+const dir = process.env.OUTPUT_DIR ?? '/output';
+mkdirSync(dir, { recursive: true });
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n", "utf8");
+const line = "2027: at the register she splits strangers' $6.47 milk into 4 payments; nightly her daughter asks, 'Is milk on rent now, Mom?'";
+
+writeFileSync(`${dir}/entry.txt`, line + '\n');
